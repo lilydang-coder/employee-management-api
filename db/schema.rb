@@ -10,15 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_23_063555) do
+ActiveRecord::Schema[7.0].define(version: 2026_11_29_064757) do
   create_table "departments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
-    t.integer "status", default: 1, null: false
+    t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_departments_on_name", unique: true
-    t.check_constraint "`status` in (0,1)", name: "departments_status_check"
   end
 
   create_table "employees", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -40,12 +39,33 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_23_063555) do
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
+    t.datetime "confirmation_sent_at"
+    t.string "unconfirmed_email"
+    t.integer "failed_attempts", default: 0, null: false
+    t.string "unlock_token"
+    t.datetime "locked_at"
+    t.bigint "department_id", null: false
+    t.string "employee_code", limit: 20, null: false
+    t.string "full_name", limit: 100, null: false
+    t.string "phone", limit: 16
+    t.date "date_of_birth"
+    t.integer "gender", limit: 1
+    t.integer "role", limit: 1, default: 2, null: false
+    t.date "hire_date", null: false
+    t.date "end_date"
+    t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
+    t.index ["department_id"], name: "index_users_on_department_id"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["employee_code"], name: "index_users_on_employee_code", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
   end
 
   add_foreign_key "employees", "departments"
+  add_foreign_key "users", "departments"
 end
