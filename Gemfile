@@ -48,3 +48,8 @@ end
 
 
 gem "devise", "~> 5.0"
+
+gem "pundit", "~> 2.5"
+gem "interactor", "~> 3.2"
+gem "sidekiq", "~> 7.0.0"
+gem "connection_pool", "~> 2.0"

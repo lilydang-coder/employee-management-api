@@ -35,5 +35,16 @@ module EmployeeManagementApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+    config.session_store :cookie_store, key: "_qlns_session", expire_after: 60.minutes
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
+
+    #Queue Adapter
+    config.active_job.queue_adapter = :sidekiq
+
+    #turn off erorr 406 in Posman
+    config.to_prepare do
+    DeviseController.respond_to :json
+end
   end
 end

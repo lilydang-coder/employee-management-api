@@ -1,16 +1,12 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, path: "api", path_names: {sign_in: "login", sign_out: "logout"}, controllers: {unlocks: "api/unlocks"}
 
-  # Route test Controler
-  get "/ping", to: "ping#show"
-  post "/ping", to: "ping#create"
-  patch "/ping/:id", to: "ping#update"
-  get "/ping/:id", to:"ping#path_param"
-  delete "/ping/:id", to: "ping#destroy"
-
-  #APIs Department
   namespace :api do
+    resources :users, only: [:create, :index, :show, :update]
     resources :departments, only: [:create, :index, :update, :destroy, :show]
     resources :employees, only: %i[index create show destroy update]
+
+    get "me", to:"users#me"
+    patch "me", to: "users#update_profile"
   end
 end
