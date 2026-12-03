@@ -1,11 +1,16 @@
 class Department < ApplicationRecord
-  has_many :employees, dependent: :restrict_with_error
+  # Associations
+  has_many :users, dependent: :restrict_with_exception
 
-  enum :status, {inactive: 0, active: 1}
+  # Scopes
+  scope :active, -> { where(active: true) }
+  scope :inactive, -> {where(active: false)}
+
+   # Validations
   validates :name, presence: true, uniqueness: true, length: {maximum: 100}
-  validates :status, presence: true
   validates :description, length: {maximum: 500}
 
+  # Callbacks
   before_validation :normalize_name
 
   private

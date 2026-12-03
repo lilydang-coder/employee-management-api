@@ -1,60 +1,90 @@
 class Api::DepartmentsController < ApplicationController
-  rescue_from ActiveRecord::RecordNotFound, with: :department_not_found
-  def create
-    department = Department.new(department_params)
-    if department.save
-      render json: department, status: 201
-    else 
-      render json: {errors: department.errors.to_hash}, status: 422
-    end
-  end
+  before_action :authenticate_user!
 
-  def index 
-    keyword = params[:name].to_s.strip
+  def index
+    authorize Department
+    
     departments = Department.all
 
-    if keyword.present?
-      pattern = "%#{Department.sanitize_sql_like(keyword)}%"
-      departments = Department.where("name LIKE ?",pattern)
+    if params[:name].present?
+      name = Department.sanitize_sql_like(params[:name])
+      departments = departments.where("name LIKE ?", "%#{name}%")
     end
-    render json: {data:departments,pages: 1}, status: 200
+
+    if params[:status] == "active"
+      departments = departments.active
+    elsif params[:status] == "inactive"
+      departments = departments.inactive
+    elsif params[:status].present?
+      raise InvalidParameterError, "Invalid status"
+    end
+    
+    departments, meta = paginate(records: departments)
+    render_success(data: departments, meta: meta, status: 200)
   end
 
-  def update
-    id = params[:id]
-    department = Department.find(id)
-    if department.update(department_params)
-      render json: department, status: 200
+  def show
+    authorize Department
+
+    department = find_record!(model: Department, id: params[:id])
+    render_success(data: department, status: 200)
+  end
+
+  def create
+    authorize Department
+
+    department =  Department.create!(departments_params)
+    render_success(data: department, message: "Department created successfully", status: 201)
+  end
+
+  def update 
+    authorize Department
+
+    department = find_record!(model: Department,id: params[:id])
+    result = Departments::Update.call(attributes: departments_params, department: department)
+
+    if result.success?
+      render_success(data: department, message: "Department updated successfully")
     else 
-      render json: {errors: department.errors.to_hash}, status: 422
+      render_error(code: "CONFLICT", message: result.message, status: 409)
     end
   end
+    
+def destroy
+  authorize Department
 
-  def destroy
-    id = params[:id]
-    department = Department.find(id)
-    if department.destroy 
-      head 204 
-    else 
-      render json: {errors: department.errors.to_hash}, status: 409
-    end
-  #rescue ActiveRecord::InvalidForeignKey #Lỗi phát sinh từ ràng buộc khóa ngoại trong MySQL
- #     render json: {message: ["This department is still referenced by other records"]}, status: 409
+  department = find_record!(model: Department, id: params[:id])
+  result = Departments::Destroy.call(department: department)
+
+  if result.failure?
+    return render_error(
+      code: "CONFLICT",
+      message: result.message,
+      status: 409
+    )
   end
 
-  def show 
-    id = params[:id]
-    department = Department.find(id)
-    render json: department, status: 200
+  if department.destroyed?
+    head :no_content
+  else
+    render_success(
+      data: department,
+      message: "Department deactivated successfully",
+      status: 200
+    )
+  end
+end
+  
+  private
+
+  def departments_params
+  department_params = params.require(:department)
+
+  if department_params.key?(:active) &&
+     ![true, false].include?(department_params[:active])
+    raise InvalidParameterError, "Active must be a boolean"
   end
 
-  private 
-  def department_params
-    params.permit(:name, :status, :description)
-  end
-  def department_not_found
-    render json: {
-      errors: {message: ["Department not found."]},status: 404
-    }
+  department_params.permit(:name, :description, :active)
   end
 end

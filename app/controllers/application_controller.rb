@@ -11,10 +11,13 @@ class ApplicationController < ActionController::API
                 ActionController::ParameterMissing, 
                 ActionDispatch::Http::Parameters::ParseError,
                 with: :handle_bad_request
+
     rescue_from ActiveRecord::RecordInvalid, with: :handle_record_invalid
     rescue_from ActiveRecord::RecordNotFound, with: :handle_record_not_found
-    rescue_from InvalidParameterError, with: :handle_invalid_parameter
+    rescue_from ActiveRecord::InvalidForeignKey, with: :handle_restrict_with_exception
 
+    rescue_from InvalidParameterError, with: :handle_invalid_parameter
+  
   private 
 
   def user_not_authorized
@@ -54,6 +57,14 @@ class ApplicationController < ActionController::API
       code: "UNPROCESSABLE_ENTITY",
       message: exception.message,
       status: 422
+    )
+  end
+
+  def handle_restrict_with_exception
+      render_error(
+        code: "CONFLICT",
+        message: "Operation violates an existing relationship",
+        status: 409
     )
   end
   

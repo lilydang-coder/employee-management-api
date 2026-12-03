@@ -10,10 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_29_064757) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_02_171625) do
   create_table "departments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name", null: false
-    t.text "description"
+    t.string "name", limit: 100, null: false
+    t.string "description", limit: 500
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -51,7 +51,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_29_064757) do
     t.string "full_name", limit: 100, null: false
     t.string "phone", limit: 16
     t.date "date_of_birth"
-    t.integer "gender", limit: 1
+    t.boolean "gender"
     t.integer "role", limit: 1, default: 2, null: false
     t.date "hire_date", null: false
     t.date "end_date"
