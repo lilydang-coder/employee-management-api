@@ -60,7 +60,7 @@ class Api::UsersController < ApplicationController
       user = policy_scope(User).find(result.user.id)
       render_success(data: user, status: 201, message: "User created successfully")
     else
-      render_error(message: result.message, status: 422)
+      raise InvalidParameterError, result.message
     end
   end 
 

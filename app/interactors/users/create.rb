@@ -24,10 +24,7 @@ module Users
       user.role = :user
       user.password = SecureRandom.hex(24)
       user.employee_code = generate_employee_code(user.hire_date)
-      unless user.save
-        context.fail!(message: user.errors.to_hash)
-      end
-
+      user.save!
       context.user = user
     end
 
