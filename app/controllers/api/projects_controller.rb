@@ -1,0 +1,91 @@
+class Api::ProjectsController < ApplicationController
+  before_action :authenticate_user!
+  
+  STATUS_TRANSITIONS = {
+    "planned" => %w[in_progress cancelled],
+    "in_progress" => %w[completed cancelled],
+    "completed" => [],
+    "cancelled" => []
+  }
+
+  def index
+    authorize Project
+    projects = Project.all
+
+    if params[:name].present?
+      name = Project.sanitize_sql_like(params[:name])
+      projects = projects.where("name LIKE ?", "%#{name}%")
+    end
+
+    if params[:status] == "planned"
+      projects = projects.planned
+    elsif params[:status] == "in_progress"
+       projects = projects.in_progress
+    elsif params[:status] == "completed"
+       projects = projects.completed
+    elsif params[:status] == "cancelled"
+       projects = projects.cancelled
+    elsif params[:status].present?
+      raise InvalidParameterError, "Invalid status"
+    end
+
+    projects, meta = paginate(records: projects)
+    render_success(data: projects, meta: meta)
+  end
+
+  def show
+    authorize Project
+
+    project = find_record!(model: Project, id: params[:id])
+    render_success(data: project)
+  end
+
+  def update
+    authorize Project
+
+    project = find_record!(model: Project, id: params[:id])
+    attributes = update_project_params
+
+    if attributes.key?(:status)
+      new_status = attributes[:status]
+
+      unless Project.statuses.key?(new_status)
+        raise InvalidParameterError, "Invalid status"
+      end
+
+      if project.status != new_status
+        unless STATUS_TRANSITIONS[project.status].include?(new_status)
+          raise BusinessConflictError, "Invalid status transition"
+        end
+      end
+    end
+    render_success(data: project,message: "Project updated successfully")
+  end
+
+  def create
+    authorize Project
+
+    project =  Project.create!(create_project_params)
+    render_success(data: project, message: "Project created successfully", status: 201)
+  end
+
+  def destroy 
+    
+  end
+
+  private 
+
+  def projects_params
+    [:name, :description, :start_date, :end_date]
+  end
+
+  def update_project_params
+    params.require(:project).permit(*projects_params, :status)
+  end
+
+  def create_project_params
+    params.require(:project).permit(*projects_params)
+  end
+
+end
+

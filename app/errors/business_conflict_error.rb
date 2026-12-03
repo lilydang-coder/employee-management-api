@@ -1,0 +1,2 @@
+class BusinessConflictError < StandardError
+end

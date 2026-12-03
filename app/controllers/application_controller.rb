@@ -17,6 +17,7 @@ class ApplicationController < ActionController::API
     rescue_from ActiveRecord::InvalidForeignKey, with: :handle_restrict_with_exception
 
     rescue_from InvalidParameterError, with: :handle_invalid_parameter
+    rescue_from BusinessConflictError, with: :handle_business_conflict
   
   private 
 
@@ -66,6 +67,14 @@ class ApplicationController < ActionController::API
         message: "Operation violates an existing relationship",
         status: 409
     )
+  end
+
+  def handle_business_conflict(exception)
+    render_error(
+      code:"CONFLICT", 
+      message: exception.message,
+      status: 409
+      )
   end
   
 end
