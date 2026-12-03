@@ -4,7 +4,7 @@ module RecordFinder
   def find_record!(model:, id:)
     id = Integer(id, exception: false)
 
-    unless id && id.positive?
+    if id.nil? || id <= 0
       raise InvalidParameterError, "Invalid id"
     end
 

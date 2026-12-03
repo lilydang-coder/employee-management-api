@@ -11,13 +11,13 @@ module ApiResponse
   end
 
   def render_error(code:, message:, status:)
-  render json: {
-    success: false,
-    error: {
-      code: code,
-      message: message
-    }
-  }, status: status
+    render json: {
+      success: false,
+      error: {
+        code: code,
+        message: message
+      }
+    }, status: status
   end
 
 end
