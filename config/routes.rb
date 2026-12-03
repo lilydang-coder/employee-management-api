@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   namespace :api do
     resources :users, only: [:create, :index, :show, :update]
     resources :departments, only: [:create, :index, :update, :destroy, :show]
-    resources :employees, only: %i[index create show destroy update]
+    resources :projects, only: [:index, :create, :show, :destroy, :update]
 
     get "me", to:"users#me"
     patch "me", to: "users#update_profile"
