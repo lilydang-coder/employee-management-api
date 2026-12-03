@@ -59,6 +59,7 @@ class Api::ProjectsController < ApplicationController
         end
       end
     end
+    project.update!(attributes)
     render_success(data: project,message: "Project updated successfully")
   end
 
@@ -70,7 +71,6 @@ class Api::ProjectsController < ApplicationController
   end
 
   def destroy 
-    
   end
 
   private 
