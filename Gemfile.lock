@@ -103,6 +103,9 @@ GEM
       concurrent-ruby (~> 1.0)
     interactor (3.2.0)
       ostruct
+    interactor-rails (2.3.0)
+      interactor (~> 3.0)
+      railties (>= 7.0)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -256,6 +259,7 @@ DEPENDENCIES
   debug
   devise (~> 5.0)
   interactor (~> 3.2)
+  interactor-rails
   mysql2 (~> 0.5)
   puma (>= 5.0)
   pundit (~> 2.5)

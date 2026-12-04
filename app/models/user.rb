@@ -7,6 +7,8 @@ class User < ApplicationRecord
 
   # Associations
   belongs_to :department
+  has_many :project_users, dependent: :restrict_with_exception
+  has_many :projects, through: :project_users
   
   # Attributes and enums
   enum :role, {admin: 1, user: 2, manager: 3, hr: 4 }
@@ -32,6 +34,7 @@ class User < ApplicationRecord
             :active
           )
   }
+
   scope :user_profile, ->{
     select(
       :id,
@@ -60,6 +63,10 @@ class User < ApplicationRecord
     super && active?
   end
 
+  def display_name
+    "#{employee_code} - #{department.name}"
+  end
+
   protected
 
   def send_devise_notification(notification, *args)
@@ -83,5 +90,5 @@ class User < ApplicationRecord
     return if end_date >= hire_date
     errors.add(:end_date, "must be on or after the hire date")
   end
-
+  
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_03_074258) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_04_022658) do
   create_table "departments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", limit: 100, null: false
     t.string "description", limit: 500
@@ -32,6 +32,15 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_03_074258) do
     t.index ["department_id"], name: "index_employees_on_department_id"
     t.index ["employee_code"], name: "index_employees_on_employee_code", unique: true
     t.check_constraint "`status` in (0,1)", name: "employees_status_check"
+  end
+
+  create_table "project_users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["project_id"], name: "index_project_users_on_project_id"
+    t.index ["user_id"], name: "index_project_users_on_user_id"
   end
 
   create_table "projects", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -77,5 +86,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_03_074258) do
   end
 
   add_foreign_key "employees", "departments"
+  add_foreign_key "project_users", "projects"
+  add_foreign_key "project_users", "users"
   add_foreign_key "users", "departments"
 end
