@@ -1,4 +1,6 @@
 class Project < ApplicationRecord
+  has_many :project_users, dependent: :restrict_with_exception
+  has_many :users, through: :project_users
   enum :status, { planned: 0, in_progress: 1, completed: 2, cancelled: 3}
 
   validates :name, presence: true, length: {maximum: 255}

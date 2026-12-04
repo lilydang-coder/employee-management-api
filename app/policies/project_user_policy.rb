@@ -1,0 +1,14 @@
+class ProjectUserPolicy < ApplicationPolicy
+
+  def index?
+    user.admin? || user.manager?
+  end
+
+  def destroy?
+    user.admin? || user.manager?
+  end
+  
+  class Scope < ApplicationPolicy::Scope
+
+  end
+end
