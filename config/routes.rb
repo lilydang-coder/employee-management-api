@@ -7,8 +7,7 @@ Rails.application.routes.draw do
     resources :projects, only: [:index, :create, :show, :destroy, :update] do
           resources :project_users, only: [:index, :create, :show, :destroy]
     end
-    
-
+  
     get "me", to:"users#me"
     patch "me", to: "users#update_profile"
     get "/me/projects", to: "project_users#my_projects"

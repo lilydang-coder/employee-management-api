@@ -29,6 +29,21 @@ class Api::ProjectsController < ApplicationController
       raise InvalidParameterError, "Invalid status"
     end
 
+    start_date = parse_date!(params[:start_date]) if params.key?(:start_date)
+    end_date = parse_date!(params[:end_date]) if params.key?(:end_date)
+
+    if start_date && end_date && end_date < start_date
+      raise InvalidParameterError, "End date must not be earlier than start date"
+    end
+
+    if start_date
+      projects = projects.where("start_date >= ?", start_date)
+    end
+
+    if end_date
+      projects = projects.where("end_date <= ?", end_date)
+    end
+
     projects, meta = paginate(records: projects)
     render_success(data: projects, meta: meta)
   end
@@ -70,7 +85,17 @@ class Api::ProjectsController < ApplicationController
     render_success(data: project, message: "Project created successfully", status: 201)
   end
 
-  def destroy 
+  def destroy
+    authorize Project
+
+    project = find_record!(model: Project, id: params[:id])
+
+    if project.project_users.exists?
+      raise BusinessConflictError, "Project has existing assignments"
+    end
+
+    project.destroy!
+    head :no_content
   end
 
   private 
@@ -87,5 +112,14 @@ class Api::ProjectsController < ApplicationController
     params.require(:project).permit(*projects_params)
   end
 
+  def parse_date!(value)
+    unless value.is_a?(String) && value.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+      raise InvalidParameterError, "Invalid date format. Expected YYYY-MM-DD"
+    end
+
+    Date.iso8601(value)
+  rescue Date::Error
+    raise InvalidParameterError, "Invalid date"
+  end
 end
 
