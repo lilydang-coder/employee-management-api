@@ -9,7 +9,7 @@ module Pagination
     per_page = Integer(per_page, exception: false)
 
     unless page && page.positive? && per_page && per_page.between?(1, 20)
-      raise InvalidParameterError, "Invalid pagination parameters"
+      raise InvalidParameterError, I18n.t("errors.invalid_pagination")
     end
 
     records = records.order(created_at: :asc)

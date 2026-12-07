@@ -45,6 +45,11 @@ module EmployeeManagementApi
     #turn off erorr 406 in Posman
     config.to_prepare do
     DeviseController.respond_to :json
-end
+    end
+
+    # I18n configuration
+    config.i18n.available_locales = [:en, :vi, :th, :ja, :ko]
+    config.i18n.default_locale = :en
+    config.i18n.fallbacks = false
   end
 end

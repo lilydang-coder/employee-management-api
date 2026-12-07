@@ -52,7 +52,7 @@ class User < ApplicationRecord
   validates :employee_code, presence: true, uniqueness: true, length: {maximum:20},format: { with: /\A[A-Za-z0-9]+\z/ }
   validates :full_name, presence: true, length: {maximum: 100}
   validates :email, length: {maximum:255} #, format: {with: /@demo\.com\.vn\z/i}
-  validates :password, format: {with: /\A[!-~]+\z/, message: "is invalid" }, allow_nil: true
+  validates :password, format: {with: /\A[!-~]+\z/ }, allow_nil: true
   validates :hire_date, presence: true
   validate :validation_end_date
 
@@ -88,7 +88,7 @@ class User < ApplicationRecord
   def validation_end_date
     return if end_date.nil? || hire_date.nil?
     return if end_date >= hire_date
-    errors.add(:end_date, "must be on or after the hire date")
+    errors.add(:end_date, :on_or_after_hire_date)
   end
   
 end

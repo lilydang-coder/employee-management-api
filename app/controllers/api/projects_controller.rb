@@ -26,14 +26,14 @@ class Api::ProjectsController < ApplicationController
     elsif params[:status] == "cancelled"
        projects = projects.cancelled
     elsif params[:status].present?
-      raise InvalidParameterError, "Invalid status"
+      raise InvalidParameterError, I18n.t("errors.invalid_status")
     end
 
     start_date = parse_date!(params[:start_date]) if params.key?(:start_date)
     end_date = parse_date!(params[:end_date]) if params.key?(:end_date)
 
     if start_date && end_date && end_date < start_date
-      raise InvalidParameterError, "End date must not be earlier than start date"
+      raise InvalidParameterError, I18n.t("projects.end_date_before_start_date")
     end
 
     if start_date
@@ -65,24 +65,24 @@ class Api::ProjectsController < ApplicationController
       new_status = attributes[:status]
 
       unless Project.statuses.key?(new_status)
-        raise InvalidParameterError, "Invalid status"
+        raise InvalidParameterError, I18n.t("errors.invalid_status")
       end
 
       if project.status != new_status
         unless STATUS_TRANSITIONS[project.status].include?(new_status)
-          raise BusinessConflictError, "Invalid status transition"
+          raise BusinessConflictError, I18n.t("projects.invalid_status_transition")
         end
       end
     end
     project.update!(attributes)
-    render_success(data: project,message: "Project updated successfully")
+    render_success(data: project,message: I18n.t("projects.updated"))
   end
 
   def create
     authorize Project
 
     project =  Project.create!(create_project_params)
-    render_success(data: project, message: "Project created successfully", status: 201)
+    render_success(data: project, message: I18n.t("projects.created"), status: 201)
   end
 
   def destroy
@@ -91,7 +91,7 @@ class Api::ProjectsController < ApplicationController
     project = find_record!(model: Project, id: params[:id])
 
     if project.project_users.exists?
-      raise BusinessConflictError, "Project has existing assignments"
+      raise BusinessConflictError, I18n.t("projects.existing_assignments")
     end
 
     project.destroy!
@@ -114,12 +114,12 @@ class Api::ProjectsController < ApplicationController
 
   def parse_date!(value)
     unless value.is_a?(String) && value.match?(/\A\d{4}-\d{2}-\d{2}\z/)
-      raise InvalidParameterError, "Invalid date format. Expected YYYY-MM-DD"
+      raise InvalidParameterError, I18n.t("projects.invalid_date_format")
     end
 
     Date.iso8601(value)
   rescue Date::Error
-    raise InvalidParameterError, "Invalid date"
+    raise InvalidParameterError, I18n.t("projects.invalid_date")
   end
 end
 

@@ -32,7 +32,7 @@ class Api::UsersController < ApplicationController
     elsif params[:status] == "inactive"
       users = users.inactive
     elsif params[:status].present?
-      raise InvalidParameterError, "Invalid status"
+      raise InvalidParameterError, I18n.t("errors.invalid_status")
     end
 
     if(params[:department_id]).present?
@@ -58,7 +58,7 @@ class Api::UsersController < ApplicationController
 
     if result.success?
       user = policy_scope(User).find(result.user.id)
-      render_success(data: user, status: 201, message: "User created successfully")
+      render_success(data: user, status: 201, message: I18n.t("users.created"))
     else
       raise InvalidParameterError, result.message
     end

@@ -7,6 +7,10 @@ class ProjectUserPolicy < ApplicationPolicy
   def destroy?
     user.admin? || user.manager?
   end
+
+  def create?
+    user.admin? || user.manager?
+  end
   
   class Scope < ApplicationPolicy::Scope
 

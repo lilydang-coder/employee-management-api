@@ -18,13 +18,13 @@ class Api::ProjectUsersController < ApplicationController
   end
 
   def create
- #   authorize ProjectUser
+    authorize ProjectUser
     project = find_record!(model: Project, id: params[:project_id])
     user = find_record!(model: User, id: params[:user_id])
     result = ProjectUsers::Create.call(user: user, project: project)
 
     if result.success?
-      render_success(data: result.project_user, message: "User assigned successfully", status: 201)    
+      render_success(data: result.project_user, message: I18n.t("project_users.assigned"), status: 201)
     else 
       render_error(code: "UNPROCESSABLE_ENTITY", message: result.message, status: 422)
     end
