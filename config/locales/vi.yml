@@ -1,0 +1,102 @@
+vi:
+  users:
+    created: "Tạo người dùng thành công"
+    updated: "Cập nhật người dùng thành công"
+    invalid_gender: "Giới tính phải là nam hoặc nữ"
+    invalid_hire_date: "Ngày vào làm phải hợp lệ"
+
+  departments:
+    created: "Tạo phòng ban thành công"
+    updated: "Cập nhật phòng ban thành công"
+    deactivated: "Vô hiệu hóa phòng ban thành công"
+    active_must_be_boolean: "Trường active phải là giá trị boolean"
+    active_required: "Phòng ban phải tồn tại và đang hoạt động"
+    cannot_deactivate_with_active_users: "Không thể vô hiệu hóa phòng ban còn người dùng đang hoạt động"
+    cannot_delete_with_active_users: "Không thể xóa phòng ban còn người dùng đang hoạt động"
+
+  projects:
+    created: "Tạo dự án thành công"
+    updated: "Cập nhật dự án thành công"
+    end_date_before_start_date: "Ngày kết thúc không được trước ngày bắt đầu"
+    invalid_status_transition: "Không thể chuyển sang trạng thái này"
+    existing_assignments: "Dự án đã có người dùng được phân công"
+    invalid_date_format: "Định dạng ngày không hợp lệ. Định dạng yêu cầu là YYYY-MM-DD"
+    invalid_date: "Ngày không hợp lệ"
+
+  errors:
+    bad_request: "Yêu cầu không hợp lệ"
+    parameter_missing: "Thiếu tham số hoặc giá trị tham số trống: %{parameter}"
+    request_parse_error: "Không thể đọc tham số của yêu cầu"
+    not_found: "Không tìm thấy dữ liệu"
+    forbidden: "Bạn không có quyền thực hiện thao tác này."
+    invalid_id: "ID không hợp lệ"
+    invalid_status: "Trạng thái không hợp lệ"
+    invalid_pagination: "Tham số phân trang không hợp lệ"
+    invalid_foreign_key: "Thao tác vi phạm một quan hệ dữ liệu hiện có"
+    messages:
+      invalid: "không hợp lệ"
+      blank: "không được để trống"
+      required: "phải tồn tại"
+      taken: "đã được sử dụng"
+      too_long:
+        one: "quá dài (tối đa 1 ký tự)"
+        other: "quá dài (tối đa %{count} ký tự)"
+      too_short:
+        one: "quá ngắn (tối thiểu 1 ký tự)"
+        other: "quá ngắn (tối thiểu %{count} ký tự)"
+      greater_than_or_equal_to: "phải lớn hơn hoặc bằng %{count}"
+
+      already_confirmed: "đã được xác nhận, vui lòng thử đăng nhập"
+      expired: "đã hết hạn, vui lòng yêu cầu gửi lại"
+      not_found: "không tìm thấy"
+      not_locked: "chưa bị khóa"
+
+  employees:
+    not_found: "Không tìm thấy nhân viên."
+
+  project_users:
+    assigned: "Phân công người dùng thành công"
+    assignment_not_allowed: "Trạng thái dự án không cho phép phân công người dùng"
+    removal_not_allowed: "Trạng thái dự án không cho phép gỡ người dùng khỏi dự án"
+    already_assigned: "Người dùng đã được phân công vào dự án này"
+
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            end_date:
+              on_or_after_hire_date: "phải từ ngày vào làm trở đi"
+
+  devise:
+    confirmations:
+      confirmed: "Địa chỉ email của bạn đã được xác nhận."
+      send_instructions: "Bạn sẽ nhận được email hướng dẫn xác nhận địa chỉ email trong vài phút nữa."
+    failure:
+      already_authenticated: "Bạn đã đăng nhập."
+      inactive: "Tài khoản của bạn chưa được kích hoạt."
+      invalid: &invalid_credentials "%{authentication_keys} hoặc mật khẩu không hợp lệ."
+      locked: "Tài khoản của bạn đã bị khóa."
+      last_attempt: "Bạn còn một lần thử trước khi tài khoản bị khóa."
+      not_found_in_database: *invalid_credentials
+      unauthenticated: "Bạn cần đăng nhập để tiếp tục."
+      unconfirmed: "Bạn cần xác nhận địa chỉ email để tiếp tục."
+    mailer:
+      confirmation_instructions:
+        subject: "Hướng dẫn xác nhận địa chỉ email"
+      reset_password_instructions:
+        subject: "Hướng dẫn đặt lại mật khẩu"
+      unlock_instructions:
+        subject: "Hướng dẫn mở khóa tài khoản"
+    passwords:
+      no_token: "Bạn cần mở trang này từ email đặt lại mật khẩu. Nếu đã mở email, hãy dùng đầy đủ đường dẫn được cung cấp."
+      send_instructions: "Bạn sẽ nhận được email hướng dẫn đặt lại mật khẩu trong vài phút nữa."
+      updated: "Mật khẩu đã được đổi thành công. Bạn đã đăng nhập."
+      updated_not_active: "Mật khẩu đã được đổi thành công."
+    sessions:
+      signed_in: "Đăng nhập thành công."
+      signed_out: &signed_out "Đăng xuất thành công."
+      already_signed_out: *signed_out
+    unlocks:
+      send_instructions: "Bạn sẽ nhận được email hướng dẫn mở khóa tài khoản trong vài phút nữa."
+      unlocked: "Tài khoản đã được mở khóa thành công. Vui lòng đăng nhập để tiếp tục."

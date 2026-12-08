@@ -9,7 +9,7 @@ module Departments
 
       if department.will_save_change_to_active?(from: true, to: false) && department.users.active.exists?
         context.fail!(
-          message: "Cannot deactivate a department with active users"
+          message: I18n.t("departments.cannot_deactivate_with_active_users")
         )
       end
 

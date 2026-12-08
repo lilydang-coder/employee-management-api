@@ -1,0 +1,109 @@
+ja:
+  users:
+    created: "ユーザーを作成しました"
+    updated: "ユーザー情報を更新しました"
+    invalid_gender: "性別は男性または女性である必要があります"
+    invalid_hire_date: "入社日は有効な日付である必要があります"
+
+  departments:
+    created: "部署を作成しました"
+    updated: "部署を更新しました"
+    deactivated: "部署を無効化しました"
+    active_must_be_boolean: "activeはブール値である必要があります"
+    active_required: "部署が存在し、有効である必要があります"
+    cannot_deactivate_with_active_users: "有効なユーザーが所属する部署は無効化できません"
+    cannot_delete_with_active_users: "有効なユーザーが所属する部署は削除できません"
+
+  projects:
+    created: "プロジェクトを作成しました"
+    updated: "プロジェクトを更新しました"
+    end_date_before_start_date: "終了日は開始日より前に設定できません"
+    invalid_status_transition: "無効なステータス遷移です"
+    existing_assignments: "プロジェクトには既存の割り当てがあります"
+    invalid_date_format: "日付の形式が無効です。YYYY-MM-DD形式で入力してください"
+    invalid_date: "無効な日付です"
+
+  errors:
+    bad_request: "不正なリクエストです"
+    parameter_missing: "パラメータが存在しないか、値が空です: %{parameter}"
+    request_parse_error: "リクエストパラメータの解析中にエラーが発生しました"
+    not_found: "レコードが見つかりません"
+    forbidden: "この操作を実行する権限がありません"
+    invalid_id: "無効なIDです"
+    invalid_status: "無効なステータスです"
+    invalid_pagination: "ページネーションパラメータが無効です"
+    invalid_foreign_key: "既存の関連付けに違反する操作です"
+
+    messages:
+      already_confirmed: "はすでに確認されています。ログインしてください"
+      expired: "の有効期限が切れています。新しいものをリクエストしてください"
+      not_found: "が見つかりません"
+      not_locked: "はロックされていません"
+      invalid: "は無効です"
+      blank: "を入力してください"
+      required: "が存在する必要があります"
+      taken: "はすでに使用されています"
+      too_long:
+        one: "は長すぎます（最大1文字）"
+        other: "は長すぎます（最大%{count}文字）"
+      too_short:
+        one: "は短すぎます（最小1文字）"
+        other: "は短すぎます（最小%{count}文字）"
+      greater_than_or_equal_to: "は%{count}以上である必要があります"
+
+  employees:
+    not_found: "従業員が見つかりません"
+
+  project_users:
+    assigned: "ユーザーをプロジェクトに割り当てました"
+    assignment_not_allowed: "現在のプロジェクトステータスでは割り当てできません"
+    removal_not_allowed: "現在のプロジェクトステータスでは割り当てを解除できません"
+    already_assigned: "ユーザーはすでにこのプロジェクトに割り当てられています"
+
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            end_date:
+              on_or_after_hire_date: "は入社日以降である必要があります"
+
+  devise:
+    confirmations:
+      confirmed: "メールアドレスが正常に確認されました"
+      send_instructions: "メールアドレスの確認手順を記載したメールが数分以内に届きます"
+
+    failure:
+      already_authenticated: "すでにログインしています"
+      inactive: "アカウントはまだ有効化されていません"
+      invalid: "%{authentication_keys}またはパスワードが正しくありません"
+      locked: "アカウントはロックされています"
+      last_attempt: "あと1回ログインに失敗すると、アカウントがロックされます"
+      not_found_in_database: "%{authentication_keys}またはパスワードが正しくありません"
+      unauthenticated: "続行するにはログインまたはアカウント登録が必要です"
+      unconfirmed: "続行するにはメールアドレスの確認が必要です"
+
+    mailer:
+      confirmation_instructions:
+        subject: "メールアドレスの確認手順"
+      reset_password_instructions:
+        subject: "パスワードの再設定手順"
+      unlock_instructions:
+        subject: "アカウントのロック解除手順"
+
+
+    passwords:
+      no_token: "パスワード再設定メールを経由せずにこのページにアクセスすることはできません。メールに記載された完全なURLを使用してください"
+      send_instructions: "パスワードの再設定手順を記載したメールが数分以内に届きます"
+      updated: "パスワードを変更しました。現在ログインしています"
+      updated_not_active: "パスワードを変更しました"
+
+
+    sessions:
+      signed_in: "ログインしました"
+      signed_out: "ログアウトしました"
+      already_signed_out: "ログアウトしました"
+
+    unlocks:
+      send_instructions: "アカウントのロック解除手順を記載したメールが数分以内に届きます"
+      unlocked: "アカウントのロックを解除しました。続行するにはログインしてください"

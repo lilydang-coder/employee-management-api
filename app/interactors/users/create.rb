@@ -8,16 +8,16 @@ module Users
       attributes = context.attributes
 
       department = Department.find_by(id: attributes[:department_id], active: true)
-      context.fail!(message: "Department must exist and be active") unless department
+      context.fail!(message: I18n.t("departments.active_required")) unless department
 
       gender = attributes[:gender]
       if !gender.nil? && !User.genders.key?(gender)
-        context.fail!(message: "Gender must be male or female")
+        context.fail!(message: I18n.t("users.invalid_gender"))
       end
       
       user = User.new(attributes)
       if user.hire_date.blank?
-        context.fail!(message: "Hire date must be valid")
+        context.fail!(message: I18n.t("users.invalid_hire_date"))
       end
 
       user.department = department

@@ -7,7 +7,7 @@ module Departments
 
       if department.users.active.exists?
         context.fail!(
-          message: "Cannot delete a department with active users"
+          message: I18n.t("departments.cannot_delete_with_active_users")
         )
       elsif department.users.exists?
         department.update!(active: false)

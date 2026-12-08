@@ -16,7 +16,7 @@ class Api::DepartmentsController < ApplicationController
     elsif params[:status] == "inactive"
       departments = departments.inactive
     elsif params[:status].present?
-      raise InvalidParameterError, "Invalid status"
+      raise InvalidParameterError, I18n.t("errors.invalid_status")
     end
     
     departments, meta = paginate(records: departments)
@@ -34,7 +34,7 @@ class Api::DepartmentsController < ApplicationController
     authorize Department
 
     department =  Department.create!(departments_params)
-    render_success(data: department, message: "Department created successfully", status: 201)
+    render_success(data: department, message: I18n.t("departments.created"), status: 201)
   end
 
   def update 
@@ -44,7 +44,7 @@ class Api::DepartmentsController < ApplicationController
     result = Departments::Update.call(attributes: departments_params, department: department)
 
     if result.success?
-      render_success(data: department, message: "Department updated successfully")
+      render_success(data: department, message: I18n.t("departments.updated"))
     else 
       render_error(code: "CONFLICT", message: result.message, status: 409)
     end
@@ -69,7 +69,7 @@ def destroy
   else
     render_success(
       data: department,
-      message: "Department deactivated successfully",
+      message: I18n.t("departments.deactivated"),
       status: 200
     )
   end
@@ -82,7 +82,7 @@ end
 
   if department_params.key?(:active) &&
      ![true, false].include?(department_params[:active])
-    raise InvalidParameterError, "Active must be a boolean"
+    raise InvalidParameterError, I18n.t("departments.active_must_be_boolean")
   end
 
   department_params.permit(:name, :description, :active)

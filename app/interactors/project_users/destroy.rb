@@ -8,7 +8,7 @@ class ProjectUsers::Destroy
     project_user = ProjectUser.find_by!(user_id: user.id,project_id: project.id)
 
     unless project.planned? || project.in_progress?
-      context.fail!(message: "Project status does not allow removal")
+      context.fail!(message: I18n.t("project_users.removal_not_allowed"))
     end
 
     project_user.destroy!

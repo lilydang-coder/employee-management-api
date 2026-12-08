@@ -1,0 +1,109 @@
+th:
+  users:
+    created: "สร้างผู้ใช้สำเร็จ"
+    updated: "อัปเดตผู้ใช้สำเร็จ"
+    invalid_gender: "เพศต้องเป็นชายหรือหญิง"
+    invalid_hire_date: "วันที่เริ่มงานต้องถูกต้อง"
+
+  departments:
+    created: "สร้างแผนกสำเร็จ"
+    updated: "อัปเดตแผนกสำเร็จ"
+    deactivated: "ปิดใช้งานแผนกสำเร็จ"
+    active_must_be_boolean: "ค่า active ต้องเป็นค่าบูลีน"
+    active_required: "แผนกต้องมีอยู่และเปิดใช้งาน"
+    cannot_deactivate_with_active_users: "ไม่สามารถปิดใช้งานแผนกที่มีผู้ใช้งานอยู่ได้"
+    cannot_delete_with_active_users: "ไม่สามารถลบแผนกที่มีผู้ใช้งานอยู่ได้"
+
+  projects:
+    created: "สร้างโครงการสำเร็จ"
+    updated: "อัปเดตโครงการสำเร็จ"
+    end_date_before_start_date: "วันที่สิ้นสุดต้องไม่มาก่อนวันที่เริ่มต้น"
+    invalid_status_transition: "การเปลี่ยนสถานะไม่ถูกต้อง"
+    existing_assignments: "โครงการนี้มีการมอบหมายผู้ใช้แล้ว"
+    invalid_date_format: "รูปแบบวันที่ไม่ถูกต้อง ต้องเป็น YYYY-MM-DD"
+    invalid_date: "วันที่ไม่ถูกต้อง"
+
+  errors:
+    bad_request: "คำขอไม่ถูกต้อง"
+    parameter_missing: "ไม่พบพารามิเตอร์หรือค่าพารามิเตอร์ว่างเปล่า: %{parameter}"
+    request_parse_error: "เกิดข้อผิดพลาดขณะประมวลผลพารามิเตอร์ของคำขอ"
+    not_found: "ไม่พบข้อมูล"
+    forbidden: "คุณไม่มีสิทธิ์ดำเนินการนี้"
+    invalid_id: "ID ไม่ถูกต้อง"
+    invalid_status: "สถานะไม่ถูกต้อง"
+    invalid_pagination: "พารามิเตอร์การแบ่งหน้าไม่ถูกต้อง"
+    invalid_foreign_key: "การดำเนินการขัดแย้งกับความสัมพันธ์ของข้อมูลที่มีอยู่"
+
+    messages:
+      already_confirmed: "ได้รับการยืนยันแล้ว กรุณาลองเข้าสู่ระบบ"
+      expired: "หมดอายุแล้ว กรุณาขอใหม่"
+      not_found: "ไม่พบ"
+      not_locked: "ไม่ได้ถูกล็อก"
+      invalid: "ไม่ถูกต้อง"
+      blank: "ต้องไม่เว้นว่าง"
+      required: "ต้องมีอยู่"
+      taken: "ถูกใช้ไปแล้ว"
+      too_long:
+        one: "ยาวเกินไป (สูงสุด 1 ตัวอักษร)"
+        other: "ยาวเกินไป (สูงสุด %{count} ตัวอักษร)"
+      too_short:
+        one: "สั้นเกินไป (ขั้นต่ำ 1 ตัวอักษร)"
+        other: "สั้นเกินไป (ขั้นต่ำ %{count} ตัวอักษร)"
+      greater_than_or_equal_to: "ต้องมากกว่าหรือเท่ากับ %{count}"
+
+  employees:
+    not_found: "ไม่พบพนักงาน"
+
+  project_users:
+    assigned: "มอบหมายผู้ใช้ให้กับโครงการสำเร็จ"
+    assignment_not_allowed: "สถานะของโครงการไม่อนุญาตให้มอบหมายผู้ใช้"
+    removal_not_allowed: "สถานะของโครงการไม่อนุญาตให้นำผู้ใช้ออกจากโครงการ"
+    already_assigned: "ผู้ใช้ได้รับมอบหมายให้กับโครงการนี้แล้ว"
+
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            end_date:
+              on_or_after_hire_date: "ต้องตรงกับหรือหลังวันที่เริ่มงาน"
+
+  devise:
+    confirmations:
+      confirmed: "ยืนยันที่อยู่อีเมลของคุณสำเร็จแล้ว"
+      send_instructions: "คุณจะได้รับอีเมลพร้อมคำแนะนำในการยืนยันที่อยู่อีเมลภายในไม่กี่นาที"
+
+    failure:
+      already_authenticated: "คุณเข้าสู่ระบบแล้ว"
+      inactive: "บัญชีของคุณยังไม่ได้เปิดใช้งาน"
+      invalid: "%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง"
+      locked: "บัญชีของคุณถูกล็อก"
+      last_attempt: "คุณสามารถลองเข้าสู่ระบบได้อีกหนึ่งครั้งก่อนที่บัญชีจะถูกล็อก"
+      not_found_in_database: "%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง"
+      unauthenticated: "คุณต้องเข้าสู่ระบบหรือสมัครสมาชิกก่อนดำเนินการต่อ"
+      unconfirmed: "คุณต้องยืนยันที่อยู่อีเมลก่อนดำเนินการต่อ"
+
+    mailer:
+      confirmation_instructions:
+        subject: "คำแนะนำในการยืนยันอีเมล"
+      reset_password_instructions:
+        subject: "คำแนะนำในการรีเซ็ตรหัสผ่าน"
+      unlock_instructions:
+        subject: "คำแนะนำในการปลดล็อกบัญชี"
+
+
+    passwords:
+      no_token: "คุณไม่สามารถเข้าถึงหน้านี้ได้หากไม่ได้เข้าผ่านอีเมลรีเซ็ตรหัสผ่าน กรุณาตรวจสอบว่าคุณใช้ URL ที่ได้รับอย่างครบถ้วน"
+      send_instructions: "คุณจะได้รับอีเมลพร้อมคำแนะนำในการรีเซ็ตรหัสผ่านภายในไม่กี่นาที"
+      updated: "เปลี่ยนรหัสผ่านสำเร็จแล้ว ขณะนี้คุณเข้าสู่ระบบแล้ว"
+      updated_not_active: "เปลี่ยนรหัสผ่านสำเร็จแล้ว"
+
+
+    sessions:
+      signed_in: "เข้าสู่ระบบสำเร็จ"
+      signed_out: "ออกจากระบบสำเร็จ"
+      already_signed_out: "ออกจากระบบสำเร็จ"
+
+    unlocks:
+      send_instructions: "คุณจะได้รับอีเมลพร้อมคำแนะนำในการปลดล็อกบัญชีภายในไม่กี่นาที"
+      unlocked: "ปลดล็อกบัญชีสำเร็จแล้ว กรุณาเข้าสู่ระบบเพื่อดำเนินการต่อ"

@@ -1,33 +1,101 @@
-# Files in the config/locales directory are used for internationalization
-# and are automatically loaded by Rails. If you want to use locales other
-# than English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# The following keys must be escaped otherwise they will not be retrieved by
-# the default I18n backend:
-#
-# true, false, on, off, yes, no
-#
-# Instead, surround them with single quotes.
-#
-# en:
-#   "true": "foo"
-#
-# To learn more, please read the Rails Internationalization guide
-# available at https://guides.rubyonrails.org/i18n.html.
-
 en:
-  hello: "Hello world"
+  users:
+    created: "User created successfully"
+    updated: "User updated successfully"
+    invalid_gender: "Gender must be male or female"
+    invalid_hire_date: "Hire date must be valid"
+
+  departments:
+    created: "Department created successfully"
+    updated: "Department updated successfully"
+    deactivated: "Department deactivated successfully"
+    active_must_be_boolean: "Active must be a boolean"
+    active_required: "Department must exist and be active"
+    cannot_deactivate_with_active_users: "Cannot deactivate a department with active users"
+    cannot_delete_with_active_users: "Cannot delete a department with active users"
+
+  projects:
+    created: "Project created successfully"
+    updated: "Project updated successfully"
+    end_date_before_start_date: "End date must not be earlier than start date"
+    invalid_status_transition: "Invalid status transition"
+    existing_assignments: "Project has existing assignments"
+    invalid_date_format: "Invalid date format. Expected YYYY-MM-DD"
+    invalid_date: "Invalid date"
+
+  errors:
+    bad_request: "Bad request"
+    parameter_missing: "param is missing or the value is empty: %{parameter}"
+    request_parse_error: "Error occurred while parsing request parameters"
+    not_found: "Record not found"
+    forbidden: "You are not authorized to perform this action."
+    invalid_id: "Invalid id"
+    invalid_status: "Invalid status"
+    invalid_pagination: "Invalid pagination parameters"
+    invalid_foreign_key: "Operation violates an existing relationship"
+    messages:
+      already_confirmed: "was already confirmed, please try signing in"
+      expired: "has expired, please request a new one"
+      not_found: "not found"
+      not_locked: "was not locked"
+      invalid: "is invalid"
+      blank: "can't be blank"
+      required: "must exist"
+      taken: "has already been taken"
+      too_long:
+        one: "is too long (maximum is 1 character)"
+        other: "is too long (maximum is %{count} characters)"
+      too_short:
+        one: "is too short (minimum is 1 character)"
+        other: "is too short (minimum is %{count} characters)"
+      greater_than_or_equal_to: "must be greater than or equal to %{count}"
+
+  employees:
+    not_found: "Employee not found."
+
+  project_users:
+    assigned: "User assigned successfully"
+    assignment_not_allowed: "Project status does not allow assignment"
+    removal_not_allowed: "Project status does not allow removal"
+    already_assigned: "User is already assigned to this project"
+
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            end_date:
+              on_or_after_hire_date: "must be on or after the hire date"
+
+  devise:
+    confirmations:
+      confirmed: "Your email address has been successfully confirmed."
+      send_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes."
+    failure:
+      already_authenticated: "You are already signed in."
+      inactive: "Your account is not activated yet."
+      invalid: "Invalid %{authentication_keys} or password."
+      locked: "Your account is locked."
+      last_attempt: "You have one more attempt before your account is locked."
+      not_found_in_database: "Invalid %{authentication_keys} or password."
+      unauthenticated: "You need to sign in before continuing."
+      unconfirmed: "You have to confirm your email address before continuing."
+    mailer:
+      confirmation_instructions:
+        subject: "Confirmation instructions"
+      reset_password_instructions:
+        subject: "Reset password instructions"
+      unlock_instructions:
+        subject: "Unlock instructions"
+    passwords:
+      no_token: "You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided."
+      send_instructions: "You will receive an email with instructions on how to reset your password in a few minutes."
+      updated: "Your password has been changed successfully. You are now signed in."
+      updated_not_active: "Your password has been changed successfully."
+    sessions:
+      signed_in: "Signed in successfully."
+      signed_out: "Signed out successfully."
+      already_signed_out: "Signed out successfully."
+    unlocks:
+      send_instructions: "You will receive an email with instructions for how to unlock your account in a few minutes."
+      unlocked: "Your account has been unlocked successfully. Please sign in to continue."
