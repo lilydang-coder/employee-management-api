@@ -6,7 +6,7 @@ class ProjectUsers::Create
     project = context.project
     
     unless user.active?
-      context.fail!(message: I18n.t("departments.active_required"))
+      context.fail!(message: "Department must exist and be active")  
     end 
 
     unless project.planned? || project.in_progress?

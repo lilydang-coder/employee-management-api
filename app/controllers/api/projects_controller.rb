@@ -114,12 +114,12 @@ class Api::ProjectsController < ApplicationController
 
   def parse_date!(value)
     unless value.is_a?(String) && value.match?(/\A\d{4}-\d{2}-\d{2}\z/)
-      raise InvalidParameterError, I18n.t("projects.invalid_date_format")
+      raise InvalidParameterError, "Invalid date format. Expected YYYY-MM-DD"
     end
 
     Date.iso8601(value)
   rescue Date::Error
-    raise InvalidParameterError, I18n.t("projects.invalid_date")
+    raise InvalidParameterError, "Invalid date"
   end
 end
 
